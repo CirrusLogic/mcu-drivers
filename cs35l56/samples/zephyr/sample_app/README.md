@@ -4,7 +4,7 @@
 
 This sample application shows how to integrate the CS35L56 SDK driver with a zephyr bsp and sample application using the ST Nucleo-F401RE board as an example.
 
-Please refer to https://github.com/CirrusLogic/mcu-drivers/tree/master/samples for instructions on building the Zephyr samples.
+Please refer to https://github.com/CirrusLogic/mcu-drivers/tree/master/cs35l56/samples for instructions on building the Zephyr samples.
 
 
 ## Goals
@@ -69,7 +69,7 @@ The BSP is responsible for loading the firmware. This is implemented in the `cs3
 # Building Project
 From the sample application directory, the project can be compiled using west, assuming the zephyr workspace has been setup according the the zephyr getting started guide.
 
-west build -p always -b nucleo_f401re driver/samples/audio/cs35l56/sample_app/
+west build -p always -b nucleo_f401re driver/cs35l56/samples/zephyr/sample_app/
 
 ## Init
 

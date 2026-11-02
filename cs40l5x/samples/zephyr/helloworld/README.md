@@ -23,7 +23,7 @@ C files to build
 A set of register writes to initialize the part is created with the WISCE script converter tool and the wisce_init.txt included in the SDK
 
 ```
-python  tools/wisce_script_converter/wisce_script_converter.py -c c_array -p cs40l50 -i cs40l50/config/wisce_init.txt -o samples/haptics/cs40l50/src/
+python  tools/wisce_script_converter/wisce_script_converter.py -c c_array -p cs40l50 -i cs40l5x/config/wisce_init.txt -o cs40l5x/samples/zephyr/helloworld/src/
 ```
 
 The array `cs40l50_syscfg_regs` and the array size `CS40L50_SYSCFG_REGS_TOTAL` are copied from the output files

@@ -977,7 +977,7 @@ uint32_t cs40l5x_timeout_ticks_set(cs40l5x_t *driver, uint32_t ms);
 /**
  * Calibrate the HALO Core DSP Protection Algorithm
  *
- * This performs the calibration procedure for Jamerson Haptic Control firmware.
+ * This performs the calibration procedure for CS40L5X Haptic Control firmware.
  * This calibration information (cs40l5x_calibration_t) will be saved in the driver state
  * and applied during subsequent boots of the part.  This calibration information will be available
  * to the driver until the driver is re-initialized.
@@ -1016,7 +1016,7 @@ uint32_t cs40l5x_set_diagnostic_config(cs40l5x_t *driver);
 /**
  * Perform the diagnostics Algorithm in the HALO core DSP
  *
- * This performs the diagnostic procedure for Jamerson Haptic firmware.
+ * This performs the diagnostic procedure for CS40L5X Haptic firmware.
  * These diagnostic test results (cs40l5x_diagnostic_t) will be saved in the driver state
  * This diagnostic information will be available to the driver until the driver is re-initialized
  * or diagnostics is rerun.

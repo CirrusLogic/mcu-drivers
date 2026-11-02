@@ -3,6 +3,21 @@ Release Notes
 
 =============================================================================
 Summary:
+This is the release of Alt-OS Driver SDK v4.31.4
+Date: 2026/11/02
+
+Architectures/Compilers Used:
+GNU Arm Embedded Toolchain: arm-none-eabi-gcc -mcpu=cortex-m4
+
+New Features/Changes:
+
+Update Docs to reflect samples directory changes
+
+Fixed Bugs:
+
+=============================================================================
+=============================================================================
+Summary:
 This is the release of Alt-OS Driver SDK v4.31.1
 Date: 2026/10/24
 
@@ -210,7 +225,7 @@ Add microsoft ID support into hwt_converter for HIH applications
 
 Fixed Bugs:
 
-Fix algorithm blacklisting in firmware_converter for Jamerson/Peart ROM mode
+Fix algorithm blacklisting in firmware_converter for CS40L5X/CS40L26 ROM mode
 
 =============================================================================
 =============================================================================
@@ -348,7 +363,7 @@ New Features/Changes:
 ASP streaming for CS40l50
 Improved diagnostics measurement for CS40L50
 ASP Streaming and Diagnostics Zephyr sample apps
-Support for CS40L5x automotive Jamerson variants
+Support for CS40L5x automotive variants
 Separate baremetal BSPs for CS40L50 and CS40L5x
 Ability to blacklist coefficient data from conversion by algorithm name
 
@@ -559,7 +574,7 @@ Architectures/Compilers Used:
 GNU Arm Embedded Toolchain: arm-none-eabi-gcc -mcpu=cortex-m4
 
 New Features/Changes:
-Jamerson: I2C Broadcast
+CS40L50: I2C Broadcast
 
 b3fdd5e SDK release 4.21.0: updated copyrights and fixed whitespaces
 dbc93c6 cs40l50: blackstar: Broadcast enable function
@@ -1186,11 +1201,11 @@ Architectures/Compilers Used:
 GNU Arm Embedded Toolchain: arm-none-eabi-gcc -mcpu=cortex-m4
 
 New Features:
-[SQA-1541] Prince-H driver - Can enter/exit Standby and Hibernation
+[SQA-1541] CS40L25 driver - Can enter/exit Standby and Hibernation
 [SQA-1558] Develop power() API
 [SQA-1559] Add hibernation-related config to config structure
 [SQA-1560] Add hibernation prep to boot()
-[SQA-1567] Add handling of Prince-H events, including release from Haptic-Safe Mode
+[SQA-1567] Add handling of CS40L25 events, including release from Haptic-Safe Mode
 [SQA-1651] Add POWERONSEQUENCE support at config and runtime
 [SQA-1722] Add support for Dynamic F0 and ReDC
 [SQA-1726] Add support for CS40L25B DEVID

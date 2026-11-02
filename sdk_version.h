@@ -51,8 +51,8 @@ extern "C" {
  */
 #define SDK_VERSION_MAJOR       (4) ///< Release Major version
 #define SDK_VERSION_MINOR       (31) ///< Release Minor version
-#define SDK_VERSION_UPDATE      (1) ///< Release Update version
-#define SDK_GIT_SHA             ("ab9648b87f213d22281e69a72738a980f185a21f") ///< Release Git SHA
+#define SDK_VERSION_UPDATE      (4) ///< Release Update version
+#define SDK_GIT_SHA             ("2274514f9368dccd0a73698231f3d80b58b6e2f8") ///< Release Git SHA
 /** @} */
 
 

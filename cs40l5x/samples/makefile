@@ -183,15 +183,26 @@ $(eval $(call add_driver_library_rule))
 $(eval $(call add_unit_test_rule))
 $(eval $(call add_platform_target_rule, $(PLATFORM_TARGETS)))
 
-zephyr: zephyr_firmware
+ifeq ($(PROJECT),helloworld)
+ZEPHYR_PREREQUISITES =
+ZEPHYR_CMAKE_ARGS =
+else
+ZEPHYR_PREREQUISITES = zephyr_firmware
+ZEPHYR_CMAKE_ARGS = -DCONFIG_HAPTICS_$(BUILD_NUM_UPPER)=y \
+    -DDTC_OVERLAY_FILE=$(ZEPHYR_APP_PATH)/boards/$(BUILD_NUM_LOWER).overlay
+endif
+
+zephyr: $(ZEPHYR_PREREQUISITES)
 	@test -d "$(ZEPHYR_APP_PATH)" || { echo "Zephyr project not found: $(ZEPHYR_APP_PATH)"; exit 1; }
-	@test -f "$(ZEPHYR_APP_PATH)/boards/$(BUILD_NUM_LOWER).overlay" || { echo "Zephyr overlay not found for $(BUILD_VARIANT): $(ZEPHYR_APP_PATH)/boards/$(BUILD_NUM_LOWER).overlay"; exit 1; }
+	@if [ "$(PROJECT)" = "helloworld" ] && [ "$(BUILD_NUM_UPPER)" != "CS40L50" ]; then \
+		echo "helloworld only supports BUILD_VARIANT=CS40L50"; \
+		exit 1; \
+	fi
 	@if [ "$${VIRTUAL_ENV:-}" != "$(patsubst %/bin/activate,%,$(ZEPHYR_VENV))" ]; then \
 		. "$(ZEPHYR_VENV)" || exit $$?; \
 	fi; \
-	west build -p always -b nucleo_f401re -d "$(ZEPHYR_BUILD_PATH)" "$(ZEPHYR_APP_PATH)" -- \
-		-DCONFIG_HAPTICS_$(BUILD_NUM_UPPER)=y \
-		-DDTC_OVERLAY_FILE=$(ZEPHYR_APP_PATH)/boards/$(BUILD_NUM_LOWER).overlay
+	west build -p always -b nucleo_f401re -d "$(ZEPHYR_BUILD_PATH)" "$(ZEPHYR_APP_PATH)" \
+		$(if $(strip $(ZEPHYR_CMAKE_ARGS)),-- $(ZEPHYR_CMAKE_ARGS))
 
 zephyr_firmware: zephyr_syscfg_regs
 	@test -f "$(HALO_FIRMWARE_PATH)/$(HALO_FIRMWARE_FILE)" || { echo "Firmware not found: $(HALO_FIRMWARE_PATH)/$(HALO_FIRMWARE_FILE)"; exit 1; }
@@ -219,6 +230,7 @@ print_targets:
 	@echo		PROJECT=diagnostics 	\(zephyr\)
 	@echo		PROJECT=owt_demo 		\(zephyr\)
 	@echo		PROJECT=sample_app 		\(zephyr\)
+	@echo		PROJECT=helloworld		\(zephyr\)
 	@echo
 	@echo		BULLSEYE=0	\(will disable Bullseye coverage\)
 	@echo		BULLSEYE=1	\(will enable Bullseye coverage\)

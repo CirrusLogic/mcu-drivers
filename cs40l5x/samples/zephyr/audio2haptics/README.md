@@ -31,29 +31,39 @@ _Firmware_
 Firmware is generated using the firmware converter Python tool and an A2H tuning included in the SDK, run the following from the project directory depending on the target part:
 
 
+**CS40L50:**
+```
+python ../../../../../tools/firmware_converter/firmware_converter.py export cs40l50 ../../../../../cs40l5x/fw/CS40L50_Rev4.0.14.wmfw --wmdr ../tunings/cs40l5x_A2H.bin ../tunings/cs40l5x_SVC.bin ../tunings/cs40l5x_AVC.bin
+```
+
 **CS40L51:**
 ```
-python ../../../../../tools/firmware_converter/firmware_converter.py export cs40l51 ../../../../../cs40l5x/fw/CS40L51_Rev4.0.7.wmfw --wmdr ../tunings/cs40l5x_A2H.bin ../tunings/cs40l5x_SVC.bin ../tunings/cs40l5x_AVC.bin
+python ../../../../../tools/firmware_converter/firmware_converter.py export cs40l51 ../../../../../cs40l5x/fw/CS40L51_Rev4.0.14.wmfw --wmdr ../tunings/cs40l5x_A2H.bin ../tunings/cs40l5x_SVC.bin ../tunings/cs40l5x_AVC.bin
 ```
 
 **CS40L52:**
 ```
-python ../../../../../tools/firmware_converter/firmware_converter.py export cs40l52 ../../../../../cs40l5x/fw/CS40L52_Rev4.0.7.wmfw --wmdr ../tunings/cs40l5x_A2H.bin ../tunings/cs40l5x_SVC.bin ../tunings/cs40l5x_AVC.bin
+python ../../../../../tools/firmware_converter/firmware_converter.py export cs40l52 ../../../../../cs40l5x/fw/CS40L52_Rev4.0.14.wmfw --wmdr ../tunings/cs40l5x_A2H.bin ../tunings/cs40l5x_SVC.bin ../tunings/cs40l5x_AVC.bin
 ```
 
 **CS40L53:**
 ```
-python ../../../../../tools/firmware_converter/firmware_converter.py export cs40l53 ../../../../../cs40l5x/fw/CS40L53_Rev4.0.7.wmfw --wmdr ../tunings/cs40l5x_A2H.bin ../tunings/cs40l5x_SVC.bin ../tunings/cs40l5x_AVC.bin
+python ../../../../../tools/firmware_converter/firmware_converter.py export cs40l53 ../../../../../cs40l5x/fw/CS40L53_Rev4.0.14.wmfw --wmdr ../tunings/cs40l5x_A2H.bin ../tunings/cs40l5x_SVC.bin ../tunings/cs40l5x_AVC.bin
+```
+
+**CS40L50_PC:**
+```
+python ../../../../../tools/firmware_converter/firmware_converter.py export cs40l50_pc ../../../../../cs40l5x/fw/CS40L50_PC_Rev4.0.14.wmfw --wmdr ../tunings/cs40l5x_A2H.bin ../tunings/cs40l5x_SVC.bin ../tunings/cs40l5x_AVC.bin
 ```
 
 _Config_
 * cs40l5x_syscfg_regs.c
 * cs40l5x_syscfg_regs.h
 
-Config is generated using the WISCE script converter Python tool and the wisce_init.txt included in the SDK, run the following from the project directory
+Config is generated using the WISCE script converter Python tool and the wisce_init.txt included in the SDK, run the following from the project source directory
 
 ```
-python  ../../../../tools/wisce_script_converter/wisce_script_converter.py -c c_array -p cs40l5x -i ../../../../cs40l5x/config/wisce_init.txt -o ../../../../samples/haptics/cs40l5x/audio2haptics/src/
+python  ../../../../../tools/wisce_script_converter/wisce_script_converter.py -c c_array -p cs40l5x -i ../../../../../cs40l5x/config/wisce_init.txt -o .
 ```
 https://github.com/CirrusLogic/mcu-drivers/blob/7faad294f130f55ace18f95e3f3ed827589601cd/samples/haptics/cs40l5x/src/cs40l5x_bsp.c#L148-L152
 
@@ -81,19 +91,29 @@ Application Goals
 # Building Project
 From the sample application directory, the project can be compiled using west, assuming the zephyr workspace has been setup according the the zephyr getting started guide. The west command to build each of the variants will be as follows at the zephyrproject directory level:
 
+**CS40L50:**
+```
+west build -p always -b nucleo_f401re driver/cs40l5x/samples/zephyr/audio2haptics/ -- -DCONFIG_HAPTICS_CS40L50=y -DDTC_OVERLAY_FILE="boards/cs40l50.overlay"
+```
+
 **CS40L51:**
 ```
-west build -p always -b nucleo_f401re driver/samples/haptics/cs40l5x/audio2haptics/ -- -DCONFIG_HAPTICS_CS40L51=y -DDTC_OVERLAY_FILE="boards/cs40l51.overlay"
+west build -p always -b nucleo_f401re driver/cs40l5x/samples/zephyr/audio2haptics/ -- -DCONFIG_HAPTICS_CS40L51=y -DDTC_OVERLAY_FILE="boards/cs40l51.overlay"
 ```
 
 **CS40L52:**
 ```
-west build -p always -b nucleo_f401re driver/samples/haptics/cs40l5x/audio2haptics/ -- -DCONFIG_HAPTICS_CS40L52=y -DDTC_OVERLAY_FILE="boards/cs40l52.overlay"
+west build -p always -b nucleo_f401re driver/cs40l5x/samples/zephyr/audio2haptics/ -- -DCONFIG_HAPTICS_CS40L52=y -DDTC_OVERLAY_FILE="boards/cs40l52.overlay"
 ```
 
 **CS40L53:**
 ```
-west build -p always -b nucleo_f401re driver/samples/haptics/cs40l5x/audio2haptics/ -- -DCONFIG_HAPTICS_CS40L53=y -DDTC_OVERLAY_FILE="boards/cs40l53.overlay"
+west build -p always -b nucleo_f401re driver/cs40l5x/samples/zephyr/audio2haptics/ -- -DCONFIG_HAPTICS_CS40L53=y -DDTC_OVERLAY_FILE="boards/cs40l53.overlay"
+```
+
+**CS40L50_PC:**
+```
+west build -p always -b nucleo_f401re driver/cs40l5x/samples/zephyr/audio2haptics/ -- -DCONFIG_HAPTICS_CS40L50_PC=y -DDTC_OVERLAY_FILE="boards/cs40l50_pc.overlay"
 ```
 
 ## Init

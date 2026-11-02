@@ -2048,7 +2048,7 @@ uint32_t cs40l5x_write_owt_pwle_section(
 	pwle_section_default.word3.phase_offset = phase_offset;
 	pwle_section_default.word3.Vb_target_ms20 = Vb_target >> 4;
 
-	// Vb_target not supported on Jamerson H, so section size is always 2
+	// Vb_target not supported on CS40L5X, so section size is always 2
 	for (int i = 0; i < PWLE_SECTION_SIZE - 1; i++) {
 		uint32_t ret = regmap_write(cp, addr, pwle_section_default.words[i]);
 		if (ret) {
