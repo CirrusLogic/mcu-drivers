@@ -111,10 +111,12 @@
 	5 // 9 HIH effects should be in order, with this offset from index 0 in the wavetable
 
 /**
- * @brief Optional parameter to bypass source_attenuation on OWT triggers
- *
+ * @brief Optional parameter to map the intensity parameter in HIH triggers to a dB value
+ * @note If this is set, the HIH intensity passed into the function will now be inversely
+ * proportional to output HIH signal amplitude, i.e. a higher intensity value would result in a
+ * higher dB of attenuation
  */
-#define OWT_BYPASS_SOURCE_ATTEN 0
+#define OWT_HIH_INTENSITY_DB_MAP
 
 /**
  * @defgroup BSP_STATUS_
@@ -813,7 +815,7 @@ int bsp_cs40l5x_get_SVC_tone_length(const struct device *dev, uint32_t *length);
  *
  */
 int bsp_cs40l5x_host_initiated_trigger(const struct device *dev, HIH_effect effect,
-				       uint32_t intensity, uint32_t repeats,
+				       uint32_t attenuation, uint32_t repeats,
 				       uint32_t retrigger_period, uint32_t cutoff_time);
 
 /**

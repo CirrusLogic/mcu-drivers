@@ -1,6 +1,6 @@
 Artifact Info:
 Artifact                : CS40L5X Driver
-SDK Version             : 4.31.4 - internal
+SDK Version             : 4.31.5 - internal
 Reporting host OS       : Linux 5.14.0-687.20.1.el9_8.x86_64
 Reporting host Python   : 3.9.25
 Reporting host toolchain: Unavailable on reporting host
@@ -12,51 +12,51 @@ Driver sources          : cs40l5x.c
 System resources (bytes):
 
 Build Configuration: cs40l50_pc_sample_app
-Application ROM: 42976
+Application ROM: 43184
 Firmware ROM: 8428
   cs40l5x.c: 1036
 Driver ROM: 1036
-Application RAM: 15601
+Application RAM: 15597
 Firmware RAM: not listed
   cs40l5x.c: 4
 Driver RAM: 4
 
 Build Configuration: cs40l50_sample_app
-Application ROM: 59460
+Application ROM: 59668
 Firmware ROM: 24908
   cs40l5x.c: 1036
 Driver ROM: 1036
-Application RAM: 15601
+Application RAM: 15597
 Firmware RAM: not listed
   cs40l5x.c: 4
 Driver RAM: 4
 
 Build Configuration: cs40l51_sample_app
-Application ROM: 59460
+Application ROM: 59668
 Firmware ROM: 24908
   cs40l5x.c: 1036
 Driver ROM: 1036
-Application RAM: 15601
+Application RAM: 15597
 Firmware RAM: not listed
   cs40l5x.c: 4
 Driver RAM: 4
 
 Build Configuration: cs40l52_sample_app
-Application ROM: 42572
+Application ROM: 42780
 Firmware ROM: 8024
   cs40l5x.c: 1036
 Driver ROM: 1036
-Application RAM: 15601
+Application RAM: 15597
 Firmware RAM: not listed
   cs40l5x.c: 4
 Driver RAM: 4
 
 Build Configuration: cs40l53_sample_app
-Application ROM: 36620
+Application ROM: 36828
 Firmware ROM: 2072
   cs40l5x.c: 1036
 Driver ROM: 1036
-Application RAM: 15601
+Application RAM: 15597
 Firmware RAM: not listed
   cs40l5x.c: 4
 Driver RAM: 4

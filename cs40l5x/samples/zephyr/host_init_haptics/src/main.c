@@ -109,10 +109,18 @@ static int cmd_effect_name_trigger(const struct shell *sh, size_t argc, char **a
 	strcpy(effect_data.HIH_effect_identifier.effectName, argv[1]);
 
 	uint32_t amplitude;
-	ret = convert_int_input(sh, argv[2], &amplitude, 1, 200);
+#ifdef OWT_BYPASS_SOURCE_ATTEN
+	ret = convert_int_input(sh, argv[2], &amplitude, 0,
+				40); // 40 dB of attenuation or more is ~1% (minimum) intensity
 	if (ret) {
 		return -1;
 	}
+#else
+	ret = convert_int_input(sh, argv[2], &amplitude, 1, 100);
+	if (ret) {
+		return -1;
+	}
+#endif
 	uint32_t nested_repeats;
 	ret = convert_int_input(sh, argv[3], &nested_repeats, 0, 255);
 	if (ret) {

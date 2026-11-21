@@ -841,6 +841,7 @@ static int cs40l5x_init(const struct device *dev)
 	int ret;
 	LOG_INF("cs40l5x_init\n");
 
+	drv->config.bsp_config.owt_bypass_source_atten = 1;
 	drv->config.bsp_config.i2c = &config->i2c;
 	drv->config.syscfg_regs = cs40l5x_syscfg_regs;
 	drv->config.syscfg_regs_total = CS40L5X_SYSCFG_REGS_TOTAL;
@@ -953,7 +954,7 @@ int bsp_cs40l5x_trigger_owt(const struct device *dev, int owt_idx)
 	uint32_t ret;
 
 	// Bypass SOURCE_ATTENUATION for owt triggers
-	ret = cs40l5x_trigger_owt(drv, owt_idx, OWT_BYPASS_SOURCE_ATTEN);
+	ret = cs40l5x_trigger_owt(drv, owt_idx, drv->config.bsp_config.owt_bypass_source_atten);
 	if (ret) {
 		LOG_ERR("Error playing out owt waveform");
 		return ret;
@@ -1133,8 +1134,23 @@ static uint32_t bsp_cs40l5x_convert_msft_id(uint32_t msft_id, uint32_t *idx,
 	return BSP_STATUS_FAIL;
 }
 
+#ifdef OWT_HIH_INTENSITY_DB_MAP
+static const uint16_t db_to_percent_map[38] = {100, 89, 79, 71, 63, 56, 50, 45, 40, 35, 32, 28, 25,
+					       22,  20, 18, 16, 14, 13, 11, 10, 9,  8,  7,  6,  6,
+					       5,   4,  4,  4,  3,  3,  3,  2,  2,  2,  2,  1};
+
+static int bsp_cs40l5x_db_to_percent(uint32_t db)
+{
+	if (db >= 38) { // 37 dB or more attenuation maps to lowest percentage (1%)
+		return 1;
+	} else {
+		return db_to_percent_map[db];
+	}
+}
+#endif
+
 int bsp_cs40l5x_host_initiated_trigger(const struct device *dev, HIH_effect effect,
-				       uint32_t intensity, uint32_t repeats,
+				       uint32_t attenuation, uint32_t repeats,
 				       uint32_t retrigger_period, uint32_t cutoff_time)
 {
 	uint32_t ret, idx;
@@ -1185,6 +1201,13 @@ int bsp_cs40l5x_host_initiated_trigger(const struct device *dev, HIH_effect effe
 		duration_present = 1;
 		duration = retrigger_period * 4;
 	}
+
+#ifdef OWT_HIH_INTENSITY_DB_MAP
+	uint32_t intensity = bsp_cs40l5x_db_to_percent(
+		attenuation); // Attenuation passed as dB, map to percentage
+#else
+	uint32_t intensity = attenuation; // Attenuation is already passed as percentage
+#endif
 
 	struct cs40l5x_owt_section_params section = {.nested_repeats = repeats,
 						     .waveform_idx = idx,

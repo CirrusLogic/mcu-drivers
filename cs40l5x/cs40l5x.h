@@ -354,6 +354,7 @@ typedef struct {
 			   ///< sections
 	uint32_t owt_data_len; ///< Used to increment OWT data size (in words)in composite writes
 			       ///< with multiple sections
+	uint32_t owt_bypass_source_atten;
 #ifdef CIRRUS_ZEPHYR_SAMPLE
 	struct i2c_dt_spec *i2c;
 	const struct gpio_dt_spec
